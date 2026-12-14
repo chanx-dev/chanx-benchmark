@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.ruff_cache/
+servers/go/bin/
+servers/rust/target/
+servers/js/node_modules/
+servers/js/dist/
