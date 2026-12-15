@@ -7,8 +7,8 @@ require (
 	github.com/coder/websocket v1.8.16
 	github.com/olahol/melody v1.4.0
 	go.chanx.dev/layers/redis/v201 v201.0.0
-	go.chanx.dev/layers/v201 v201.0.0
-	go.chanx.dev/v201 v201.0.0
+	go.chanx.dev/layers/v201 v201.0.1
+	go.chanx.dev/v201 v201.0.1
 )
 
 require (
