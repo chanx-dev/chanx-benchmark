@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6399:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: servers/go/go.mod
+          cache-dependency-path: servers/go/go.sum
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: servers/rust
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: servers/js/pnpm-lock.yaml
+      - uses: grafana/setup-k6-action@v1
+
+      - run: uv sync --frozen
+      - run: uv run ruff format --check bench servers/python
+      - run: uv run ruff check bench servers/python
+      - run: test -z "$(gofmt -l .)" && go vet ./...
+        working-directory: servers/go
+      - run: cargo fmt --check && cargo clippy --release --locked -- -D warnings
+        working-directory: servers/rust
+
+      - run: uv run bench build
+      - run: uv run bench smoke --threads both

@@ -37,7 +37,7 @@ Fan-out runs each library on every layer it has: `local` (a set in the server's 
 ## Run it
 
 Needs [uv](https://docs.astral.sh/uv/), [k6](https://k6.io), Docker for Redis, and the
-toolchain of each language you measure: Go 1.25+, Rust, Node 22+ with pnpm. A language
+toolchain of each language you measure: Go 1.26+, Rust, Node 22+ with pnpm. A language
 that is not built is skipped.
 
 ```bash
@@ -84,7 +84,9 @@ again without the others; `--override` clears the scenario first.
   Rust servers run with `GOMAXPROCS=1` and one tokio worker. `--threads all` gives them
   every core, where k6 is usually the limit before the server is.
 - **Closed-loop echo.** One request is outstanding per connection, so the server is the
-  bottleneck. k6's clock has 1 ms steps; mean round-trip time is each connection's
+  bottleneck. Sockets open over an idle warm-up, every connection starts sending at the
+  same moment, and messages count only inside one window they all share, so handshakes
+  and closes stay out of the rate. k6's clock has 1 ms steps; mean round-trip time is each connection's
   elapsed time over its message count, and the per-message trend is used for p95 and p99
   only.
 - **Fan-out reports delivery.** The publisher does not slow down for a server that falls

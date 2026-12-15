@@ -11,21 +11,34 @@ from bench import k6, results
 from bench.server import ResourceSampler, ServerProcess
 from bench.variants import Target
 
+WARMUP_SECONDS = 5
+
 
 def _once(server: ServerProcess, conns: int, payload: int, duration: int) -> dict[str, Any]:
-    sampler = ResourceSampler(server.tree())
+    sampler = ResourceSampler(server.tree(), skip=WARMUP_SECONDS)
     sampler.start()
-    summary = k6.run("echo.js", server, CONNS=conns, PAYLOAD_BYTES=payload, RUN_SECONDS=duration)
+    summary = k6.run(
+        "echo.js",
+        server,
+        skip=WARMUP_SECONDS,
+        CONNS=conns,
+        PAYLOAD_BYTES=payload,
+        RUN_SECONDS=duration,
+        WARMUP_SECONDS=WARMUP_SECONDS,
+    )
     usage = sampler.stop()
+    total = summary.count("ws_echo_msgs")
     return {
-        "msgs_per_sec": summary.value("ws_echo_msgs", "rate"),
-        "msgs_total": summary.count("ws_echo_msgs"),
+        # Messages are counted inside a shared window of `duration`; k6's own rate spans the whole run.
+        "msgs_per_sec": total / duration,
+        "msgs_total": total,
         "rtt_mean_ms": summary.value("ws_rtt_mean_ms", "avg"),
         "rtt_p95_ms": summary.value("ws_rtt_coarse_ms", "p(95)"),
         "rtt_p99_ms": summary.value("ws_rtt_coarse_ms", "p(99)"),
         "rtt_max_ms": summary.value("ws_rtt_coarse_ms", "max"),
         "extra_frames": summary.count("ws_extra_frames"),
         "errors": summary.count("ws_errors"),
+        "late_conns": summary.count("ws_late_conns"),
         **usage,
         "client_cpu_avg_percent": summary.client_cpu,
         "client_bound": summary.client_bound(usage["cpu_avg_percent"]),
@@ -64,7 +77,7 @@ def run(
                     f"rtt {chosen['rtt_mean_ms']:.3f}ms  p99 {chosen['rtt_p99_ms']:.0f}ms  "
                     f"cpu {chosen['cpu_avg_percent']:.0f}%  mem {chosen['mem_avg_mb']:.0f}MB"
                     f"{'  [CLIENT-BOUND]' if chosen['client_bound'] else ''}"
-                    f"{'  [ERRORS]' if chosen['errors'] else ''}"
+                    f"{'  [ERRORS]' if chosen['errors'] else ''}{'  [LATE]' if chosen['late_conns'] else ''}"
                 )
         results.write(out_dir, target, cells, duration_s=duration, runs=runs)
 

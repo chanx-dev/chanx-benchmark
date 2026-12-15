@@ -150,10 +150,11 @@ class ServerProcess:
 class ResourceSampler(threading.Thread):
     """Samples the summed CPU (100 is one core) and RSS of a process tree until stopped."""
 
-    def __init__(self, procs: list[psutil.Process], interval: float = 0.25):
+    def __init__(self, procs: list[psutil.Process], interval: float = 0.25, skip: float = 0.0):
         super().__init__(daemon=True)
         self.procs = procs
         self.interval = interval
+        self.skip = skip
         self._halt = threading.Event()
         self.cpu: list[float] = []
         self.rss: list[float] = []
@@ -165,7 +166,15 @@ class ResourceSampler(threading.Thread):
                 proc.cpu_percent(None)
             except psutil.Error:
                 pass
+        started = time.monotonic()
         while not self._halt.wait(self.interval):
+            if time.monotonic() - started < self.skip:
+                for proc in self.procs:
+                    try:
+                        proc.cpu_percent(None)
+                    except psutil.Error:
+                        pass
+                continue
             cpu = rss = 0.0
             sampled = False
             for proc in self.procs:

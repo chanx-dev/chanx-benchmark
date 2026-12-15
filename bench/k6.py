@@ -36,7 +36,7 @@ class Summary:
         return self.client_cpu > 0.70 * spare * 100
 
 
-def run(script: str, server: ServerProcess, **env: object) -> Summary:
+def run(script: str, server: ServerProcess, skip: float = 0.0, **env: object) -> Summary:
     settings = {
         "WS_BASE": server.ws_base,
         "PROTOCOL": server.target.variant.protocol,
@@ -49,7 +49,7 @@ def run(script: str, server: ServerProcess, **env: object) -> Summary:
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
-    sampler = ResourceSampler([psutil.Process(proc.pid)])
+    sampler = ResourceSampler([psutil.Process(proc.pid)], skip=skip)
     sampler.start()
     stdout, stderr = proc.communicate()
     client = sampler.stop()

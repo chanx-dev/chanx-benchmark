@@ -62,7 +62,11 @@ def _echo_group(rows: list[tuple[str, dict[str, Any]]], labels: list[str]) -> st
         rates = []
         for label in labels:
             cell = cells.get(label)
-            rates.append(f"{cell['msgs_per_sec']:,.0f}{' ⚠️' if cell['client_bound'] else ''}" if cell else "")
+            rates.append(
+                f"{cell['msgs_per_sec']:,.0f}{' ⚠️' if cell['client_bound'] else ''}{' ❗' if cell['errors'] or cell.get('late_conns') else ''}"
+                if cell
+                else ""
+            )
         ratio = ""
         if base and first in cells and first in base["cells"]:
             ratio = f"{cells[first]['msgs_per_sec'] / base['cells'][first]['msgs_per_sec'] * 100:.0f}%"
@@ -84,7 +88,7 @@ def _echo_group(rows: list[tuple[str, dict[str, Any]]], labels: list[str]) -> st
 def _echo(data: Results) -> str:
     out = [
         "## Echo\n",
-        "Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6, not the server, was the limit.\n",
+        "Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6, not the server, was the limit; ❗ one where a connection failed, stalled or joined late.\n",
     ]
     for group in GROUPS:
         rows = _in_group(data, group)
