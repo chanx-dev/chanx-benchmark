@@ -32,10 +32,10 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 
 | target | library | msg/s 64B@50 | msg/s 64B@200 | msg/s 64B@1000 | of baseline | mean RTT 64B@50 | p99 64B@1000 | CPU | memory |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `go-raw-nethttp` | coder/websocket 1.8.16 | 79,724 | 80,994 | 72,238 | 100% | 0.63 ms | 38 ms | 89% | 50 MB |
-| `go-chanx-nethttp` | chanx-go 201.0.0 | 36,271 | 36,404 | 33,905 | 45% | 1.38 ms | 42 ms | 98% | 88 MB |
-| `go-centrifuge` | Centrifuge 0.40.1 | 80,426 | 79,837 | 70,830 | 101% | 0.62 ms | 40 ms | 91% | 64 MB |
-| `go-melody` | melody 1.4.0 | 94,016 | 91,808 | 76,338 | 118% | 0.53 ms | 39 ms | 94% | 87 MB |
+| `go-raw-nethttp` | coder/websocket 1.8.16 | 87,412 | 83,498 | 77,159 | 100% | 0.57 ms | 33 ms | 94% | 50 MB |
+| `go-chanx-nethttp` | chanx-go 201.0.1 | 67,545 | 64,214 | 57,260 | 77% | 0.74 ms | 35 ms | 96% | 102 MB |
+| `go-centrifuge` | Centrifuge 0.40.1 | 83,958 | 81,902 | 75,256 | 96% | 0.60 ms | 37 ms | 93% | 64 MB |
+| `go-melody` | melody 1.4.0 | 93,469 | 90,846 | 83,547 | 107% | 0.53 ms | 33 ms | 93% | 87 MB |
 
 ### rust/axum
 
@@ -67,7 +67,7 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 | `rs-chanx-axum` | chanx-rs 201.0.0 | rustc 1.99.1 | 81,681 | 83% | 0.61 ms |
 | `js-chanx-ws` | chanx-js 201.0.0 | Node 22.17.0 | 78,048 | 92% | 0.64 ms |
 | `js-chanx-nest` | chanx-js for NestJS 201.0.0 | Node 22.17.0 | 75,747 | 121% | 0.66 ms |
-| `go-chanx-nethttp` | chanx-go 201.0.0 | Go 1.26.4 | 36,271 | 45% | 1.38 ms |
+| `go-chanx-nethttp` | chanx-go 201.0.1 | Go 1.26.4 | 67,545 | 77% | 0.74 ms |
 | `py-chanx-fastapi` | chanx 201.0.0 | Python 3.14.2 | 30,004 | 54% | 1.67 ms |
 | `py-chanx-channels` | chanx 201.0.0 | Python 3.14.2 | 16,145 | 86% | 3.10 ms |
 
@@ -147,7 +147,7 @@ Share of owed frames delivered, one publisher at a fixed rate.
 | target | layer | 100sub@50/s | 100sub@200/s | 500sub@50/s | 500sub@200/s |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `go-raw-nethttp` | local | 100% | 100% | 100% | 100% |
-| `go-chanx-nethttp-memory` | memory | 100% | 100% | 100% | 26% |
+| `go-chanx-nethttp-memory` | memory | 100% | 100% | 100% | 89% |
 | `go-chanx-nethttp-redis` | redis | 100% | 100% | 100% | 100% |
 | `go-centrifuge-memory` | memory | 100% | 100% | 100% | 100% |
 | `go-centrifuge-redis` | redis | 100% | 100% | 100% | 100% |
@@ -157,23 +157,23 @@ Highest rate still delivered in full (knee@100sub).
 
 | target | layer | msg/s delivered | publishes/s | limited by |
 | --- | --- | ---: | ---: | ---: |
-| `go-centrifuge-redis` | redis | ≥91,338 | 913 | load generator |
-| `go-chanx-nethttp-redis` | redis | ≥90,175 | 902 | load generator |
-| `go-raw-nethttp` | local | ≥87,662 | 877 | load generator |
-| `go-melody` | local | ≥87,538 | 875 | load generator |
-| `go-centrifuge-memory` | memory | ≥87,050 | 870 | load generator |
-| `go-chanx-nethttp-memory` | memory | 32,625 | 326 | server |
+| `go-centrifuge-redis` | redis | ≥90,375 | 904 | load generator |
+| `go-chanx-nethttp-redis` | redis | ≥88,075 | 881 | load generator |
+| `go-melody` | local | ≥86,775 | 868 | load generator |
+| `go-raw-nethttp` | local | ≥86,488 | 865 | load generator |
+| `go-centrifuge-memory` | memory | ≥86,175 | 862 | load generator |
+| `go-chanx-nethttp-memory` | memory | 46,400 | 464 | server |
 
 Highest rate still delivered in full (knee@500sub).
 
 | target | layer | msg/s delivered | publishes/s | limited by |
 | --- | --- | ---: | ---: | ---: |
-| `go-raw-nethttp` | local | 209,500 | 419 | publisher back-pressure |
-| `go-melody` | local | 200,375 | 401 | publisher back-pressure |
-| `go-centrifuge-memory` | memory | 198,188 | 396 | publisher back-pressure |
-| `go-centrifuge-redis` | redis | 168,000 | 336 | publisher back-pressure |
-| `go-chanx-nethttp-redis` | redis | 94,688 | 190 | server |
-| `go-chanx-nethttp-memory` | memory | 24,750 | 50 | server |
+| `go-raw-nethttp` | local | 176,312 | 353 | publisher back-pressure |
+| `go-melody` | local | 169,750 | 340 | publisher back-pressure |
+| `go-centrifuge-memory` | memory | 164,750 | 330 | publisher back-pressure |
+| `go-centrifuge-redis` | redis | 154,562 | 309 | publisher back-pressure |
+| `go-chanx-nethttp-redis` | redis | 93,188 | 186 | server |
+| `go-chanx-nethttp-memory` | memory | 70,000 | 140 | server |
 
 ### rust/axum
 
@@ -288,10 +288,10 @@ Idle connections: memory per connection from a fit across the counts, and handsh
 
 | target | library | idle | per connection | connect p99 | failed |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `go-raw-nethttp` | coder/websocket 1.8.16 | 8 MB | 27.0 KB | 35 ms | 0 |
-| `go-chanx-nethttp` | chanx-go 201.0.0 | 13 MB | 43.6 KB | 16 ms | 0 |
-| `go-centrifuge` | Centrifuge 0.40.1 | 16 MB | 26.8 KB | 5 ms | 0 |
-| `go-melody` | melody 1.4.0 | 8 MB | 38.9 KB | 6 ms | 0 |
+| `go-raw-nethttp` | coder/websocket 1.8.16 | 7 MB | 26.7 KB | 4 ms | 0 |
+| `go-chanx-nethttp` | chanx-go 201.0.1 | 14 MB | 44.7 KB | 29 ms | 0 |
+| `go-centrifuge` | Centrifuge 0.40.1 | 16 MB | 26.2 KB | 15 ms | 0 |
+| `go-melody` | melody 1.4.0 | 8 MB | 38.8 KB | 4 ms | 0 |
 
 ### rust/axum
 
