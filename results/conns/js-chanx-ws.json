@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "js-chanx-ws",
+    "variant": "js-chanx-ws",
+    "lang": "js",
+    "group": "js/node",
+    "role": "chanx",
+    "lib": "chanx-js",
+    "lib_version": "201.0.0",
+    "toolchain": "Node 22.17.0",
+    "protocol": "chanx",
+    "layer": "memory",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 93.81919642857143,
+    "kb_per_conn": 12.039135135135135,
+    "fit_intercept_mb": 105.50105574324324,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 115.453125,
+      "connect_avg_ms": 1.221,
+      "connect_p99_ms": 3.0,
+      "cpu_avg_percent": 4.273737373737374,
+      "client_cpu_avg_percent": 7.924242424242424
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 155.6875,
+      "connect_avg_ms": 0.818,
+      "connect_p99_ms": 3.0,
+      "cpu_avg_percent": 9.295049504950494,
+      "client_cpu_avg_percent": 21.502970297029705
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 198.203125,
+      "connect_avg_ms": 0.92975,
+      "connect_p99_ms": 10.0,
+      "cpu_avg_percent": 11.470588235294118,
+      "client_cpu_avg_percent": 35.65
+    }
+  }
+}

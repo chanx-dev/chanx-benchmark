@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "target": "py-raw-channels",
+    "variant": "py-raw-channels",
+    "lang": "python",
+    "group": "python/django",
+    "role": "baseline",
+    "lib": "Django Channels",
+    "lib_version": "4.3.2",
+    "toolchain": "Python 3.14.2",
+    "protocol": "chanx",
+    "layer": "memory",
+    "threads": 1,
+    "date": "2026-12-16",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "duration_s": 10,
+    "runs": 3
+  },
+  "cells": {
+    "64B@50": {
+      "msgs_per_sec": 18798.2,
+      "msgs_total": 187982.0,
+      "rtt_mean_ms": 2.6599374550603367,
+      "rtt_p95_ms": 3.0,
+      "rtt_p99_ms": 4.0,
+      "rtt_max_ms": 5.0,
+      "extra_frames": 0.0,
+      "errors": 0.0,
+      "late_conns": 0.0,
+      "cpu_avg_percent": 98.71190476190475,
+      "cpu_peak_percent": 101.9,
+      "mem_avg_mb": 67.203125,
+      "mem_peak_mb": 67.203125,
+      "client_cpu_avg_percent": 121.46829268292683,
+      "client_bound": false,
+      "all_runs_msgs_per_sec": [
+        18985.6,
+        18723.1,
+        18798.2
+      ]
+    },
+    "64B@200": {
+      "msgs_per_sec": 18957.7,
+      "msgs_total": 189577.0,
+      "rtt_mean_ms": 10.552947178124297,
+      "rtt_p95_ms": 14.0,
+      "rtt_p99_ms": 18.0,
+      "rtt_max_ms": 32.0,
+      "extra_frames": 0.0,
+      "errors": 0.0,
+      "late_conns": 0.0,
+      "cpu_avg_percent": 98.82195121951219,
+      "cpu_peak_percent": 101.7,
+      "mem_avg_mb": 73.5125762195122,
+      "mem_peak_mb": 73.53125,
+      "client_cpu_avg_percent": 125.8780487804878,
+      "client_bound": false,
+      "all_runs_msgs_per_sec": [
+        18414.1,
+        18957.7,
+        19153.1
+      ]
+    },
+    "64B@1000": {
+      "msgs_per_sec": 16107.7,
+      "msgs_total": 161077.0,
+      "rtt_mean_ms": 61.95428882514765,
+      "rtt_p95_ms": 69.0,
+      "rtt_p99_ms": 77.0,
+      "rtt_max_ms": 115.0,
+      "extra_frames": 0.0,
+      "errors": 0.0,
+      "late_conns": 0.0,
+      "cpu_avg_percent": 95.77441860465116,
+      "cpu_peak_percent": 101.4,
+      "mem_avg_mb": 103.98982558139535,
+      "mem_peak_mb": 104.171875,
+      "client_cpu_avg_percent": 110.90697674418605,
+      "client_bound": false,
+      "all_runs_msgs_per_sec": [
+        16235.2,
+        16107.7,
+        15677.6
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "js-raw-ws",
+    "variant": "js-raw-ws",
+    "lang": "js",
+    "group": "js/node",
+    "role": "baseline",
+    "lib": "ws",
+    "lib_version": "8.23.2",
+    "toolchain": "Node 22.17.0",
+    "protocol": "chanx",
+    "layer": "local",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 62.316964285714285,
+    "kb_per_conn": 8.004324324324324,
+    "fit_intercept_mb": 66.20565878378379,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 71.078125,
+      "connect_avg_ms": 1.099,
+      "connect_p99_ms": 3.0,
+      "cpu_avg_percent": 2.881818181818182,
+      "client_cpu_avg_percent": 7.484848484848484
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 102.625,
+      "connect_avg_ms": 0.794,
+      "connect_p99_ms": 2.0,
+      "cpu_avg_percent": 5.692,
+      "client_cpu_avg_percent": 21.848000000000003
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 126.53125,
+      "connect_avg_ms": 0.945625,
+      "connect_p99_ms": 4.009999999999929,
+      "cpu_avg_percent": 5.942156862745098,
+      "client_cpu_avg_percent": 38.05882352941177
+    }
+  }
+}

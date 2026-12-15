@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "py-raw-fastapi",
+    "variant": "py-raw-fastapi",
+    "lang": "python",
+    "group": "python/fastapi",
+    "role": "baseline",
+    "lib": "FastAPI WebSocket",
+    "lib_version": "0.168.1",
+    "toolchain": "Python 3.14.2",
+    "protocol": "chanx",
+    "layer": "local",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 53.513392857142854,
+    "kb_per_conn": 32.89405405405405,
+    "fit_intercept_mb": 52.44573479729731,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 85.703125,
+      "connect_avg_ms": 1.569,
+      "connect_p99_ms": 4.0,
+      "cpu_avg_percent": 4.486734693877551,
+      "client_cpu_avg_percent": 8.164646464646465
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 178.953125,
+      "connect_avg_ms": 1.75275,
+      "connect_p99_ms": 27.009999999999966,
+      "cpu_avg_percent": 9.379,
+      "client_cpu_avg_percent": 21.671999999999997
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 310.28125,
+      "connect_avg_ms": 2.33275,
+      "connect_p99_ms": 52.0,
+      "cpu_avg_percent": 12.394117647058824,
+      "client_cpu_avg_percent": 33.88333333333333
+    }
+  }
+}

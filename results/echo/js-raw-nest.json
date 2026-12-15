@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "target": "js-raw-nest",
+    "variant": "js-raw-nest",
+    "lang": "js",
+    "group": "js/nestjs",
+    "role": "baseline",
+    "lib": "NestJS gateway (ws)",
+    "lib_version": "12.6.3",
+    "toolchain": "Node 22.17.0",
+    "protocol": "nest",
+    "layer": "local",
+    "threads": 1,
+    "date": "2026-12-16",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "duration_s": 10,
+    "runs": 3
+  },
+  "cells": {
+    "64B@50": {
+      "msgs_per_sec": 62475.3,
+      "msgs_total": 624753.0,
+      "rtt_mean_ms": 0.8002837552838826,
+      "rtt_p95_ms": 2.0,
+      "rtt_p99_ms": 2.0,
+      "rtt_max_ms": 22.0,
+      "extra_frames": 0.0,
+      "errors": 0.0,
+      "late_conns": 0.0,
+      "cpu_avg_percent": 96.0,
+      "cpu_peak_percent": 99.9,
+      "mem_avg_mb": 140.17416158536585,
+      "mem_peak_mb": 140.234375,
+      "client_cpu_avg_percent": 376.38048780487804,
+      "client_bound": false,
+      "all_runs_msgs_per_sec": [
+        62475.3,
+        62543.4,
+        62192.9
+      ]
+    },
+    "64B@200": {
+      "msgs_per_sec": 60718.8,
+      "msgs_total": 607188.0,
+      "rtt_mean_ms": 3.293991200260464,
+      "rtt_p95_ms": 5.0,
+      "rtt_p99_ms": 9.0,
+      "rtt_max_ms": 46.0,
+      "extra_frames": 0.0,
+      "errors": 0.0,
+      "late_conns": 0.0,
+      "cpu_avg_percent": 95.94146341463414,
+      "cpu_peak_percent": 100.1,
+      "mem_avg_mb": 149.4782774390244,
+      "mem_peak_mb": 149.515625,
+      "client_cpu_avg_percent": 395.42195121951215,
+      "client_bound": false,
+      "all_runs_msgs_per_sec": [
+        60718.8,
+        60616.9,
+        61140.7
+      ]
+    },
+    "64B@1000": {
+      "msgs_per_sec": 52984.6,
+      "msgs_total": 529846.0,
+      "rtt_mean_ms": 18.87463139885944,
+      "rtt_p95_ms": 29.0,
+      "rtt_p99_ms": 37.0,
+      "rtt_max_ms": 52.0,
+      "extra_frames": 0.0,
+      "errors": 0.0,
+      "late_conns": 0.0,
+      "cpu_avg_percent": 94.26046511627906,
+      "cpu_peak_percent": 101.1,
+      "mem_avg_mb": 160.62827034883722,
+      "mem_peak_mb": 161.6875,
+      "client_cpu_avg_percent": 365.8666666666667,
+      "client_bound": false,
+      "all_runs_msgs_per_sec": [
+        52984.6,
+        50468.2,
+        53254.5
+      ]
+    }
+  }
+}

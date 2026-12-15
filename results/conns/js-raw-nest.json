@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "js-raw-nest",
+    "variant": "js-raw-nest",
+    "lang": "js",
+    "group": "js/nestjs",
+    "role": "baseline",
+    "lib": "NestJS gateway (ws)",
+    "lib_version": "12.6.3",
+    "toolchain": "Node 22.17.0",
+    "protocol": "nest",
+    "layer": "local",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 119.65625,
+    "kb_per_conn": 13.903135135135136,
+    "fit_intercept_mb": 118.83699324324323,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 133.515625,
+      "connect_avg_ms": 1.172,
+      "connect_p99_ms": 3.0,
+      "cpu_avg_percent": 4.029292929292929,
+      "client_cpu_avg_percent": 7.908080808080808
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 171.21875,
+      "connect_avg_ms": 0.91525,
+      "connect_p99_ms": 4.0,
+      "cpu_avg_percent": 8.89,
+      "client_cpu_avg_percent": 23.271
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 228.28125,
+      "connect_avg_ms": 1.132125,
+      "connect_p99_ms": 13.009999999999929,
+      "cpu_avg_percent": 10.459803921568628,
+      "client_cpu_avg_percent": 36.25686274509804
+    }
+  }
+}

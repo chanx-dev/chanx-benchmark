@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "js-socketio",
+    "variant": "js-socketio",
+    "lang": "js",
+    "group": "js/node",
+    "role": "alternative",
+    "lib": "Socket.IO",
+    "lib_version": "4.8.4",
+    "toolchain": "Node 22.17.0",
+    "protocol": "socketio",
+    "layer": "memory",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 80.24107142857143,
+    "kb_per_conn": 13.728864864864866,
+    "fit_intercept_mb": 97.16300675675676,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 109.65625,
+      "connect_avg_ms": 1.734,
+      "connect_p99_ms": 4.0,
+      "cpu_avg_percent": 5.767676767676767,
+      "client_cpu_avg_percent": 8.796969696969697
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 152.390625,
+      "connect_avg_ms": 1.127,
+      "connect_p99_ms": 4.0,
+      "cpu_avg_percent": 11.663,
+      "client_cpu_avg_percent": 23.915
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 203.734375,
+      "connect_avg_ms": 1.056,
+      "connect_p99_ms": 10.0,
+      "cpu_avg_percent": 12.777450980392157,
+      "client_cpu_avg_percent": 39.46078431372549
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "rs-socketioxide",
+    "variant": "rs-socketioxide",
+    "lang": "rust",
+    "group": "rust/axum",
+    "role": "alternative",
+    "lib": "socketioxide",
+    "lib_version": "0.18.9",
+    "toolchain": "rustc 1.99.1",
+    "protocol": "socketio",
+    "layer": "memory",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 2.9375,
+    "kb_per_conn": 29.671567567567568,
+    "fit_intercept_mb": 3.473184121621614,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 32.53125,
+      "connect_avg_ms": 1.147,
+      "connect_p99_ms": 2.0,
+      "cpu_avg_percent": 1.8212121212121213,
+      "client_cpu_avg_percent": 9.76060606060606
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 119.234375,
+      "connect_avg_ms": 1.08325,
+      "connect_p99_ms": 5.0,
+      "cpu_avg_percent": 4.625,
+      "client_cpu_avg_percent": 27.039
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 235.34375,
+      "connect_avg_ms": 1.380375,
+      "connect_p99_ms": 25.00999999999993,
+      "cpu_avg_percent": 6.311764705882353,
+      "client_cpu_avg_percent": 42.22941176470588
+    }
+  }
+}

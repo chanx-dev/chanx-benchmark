@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "go-melody",
+    "variant": "go-melody",
+    "lang": "go",
+    "group": "go/net-http",
+    "role": "alternative",
+    "lib": "melody",
+    "lib_version": "1.4.0",
+    "toolchain": "Go 1.26.4",
+    "protocol": "chanx",
+    "layer": "local",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 7.828125,
+    "kb_per_conn": 38.88410810810811,
+    "fit_intercept_mb": 8.071157094594602,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 46.34375,
+      "connect_avg_ms": 0.906,
+      "connect_p99_ms": 2.0,
+      "cpu_avg_percent": 1.2878787878787878,
+      "client_cpu_avg_percent": 7.931313131313132
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 159.4375,
+      "connect_avg_ms": 0.69175,
+      "connect_p99_ms": 2.0099999999999643,
+      "cpu_avg_percent": 3.46,
+      "client_cpu_avg_percent": 22.791999999999998
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 312.078125,
+      "connect_avg_ms": 0.9015,
+      "connect_p99_ms": 6.0,
+      "cpu_avg_percent": 4.641176470588235,
+      "client_cpu_avg_percent": 37.537254901960786
+    }
+  }
+}

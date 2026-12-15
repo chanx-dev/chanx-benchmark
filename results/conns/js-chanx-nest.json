@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "js-chanx-nest",
+    "variant": "js-chanx-nest",
+    "lang": "js",
+    "group": "js/nestjs",
+    "role": "chanx",
+    "lib": "chanx-js for NestJS",
+    "lib_version": "201.0.0",
+    "toolchain": "Node 22.17.0",
+    "protocol": "chanx",
+    "layer": "memory",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 142.484375,
+    "kb_per_conn": 8.773837837837839,
+    "fit_intercept_mb": 144.2409206081081,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 152.28125,
+      "connect_avg_ms": 1.198,
+      "connect_p99_ms": 3.009999999999991,
+      "cpu_avg_percent": 4.476767676767676,
+      "client_cpu_avg_percent": 7.870707070707071
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 179.4375,
+      "connect_avg_ms": 0.84125,
+      "connect_p99_ms": 3.0,
+      "cpu_avg_percent": 9.652000000000001,
+      "client_cpu_avg_percent": 23.259
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 212.390625,
+      "connect_avg_ms": 1.3055,
+      "connect_p99_ms": 23.00999999999993,
+      "cpu_avg_percent": 11.910784313725491,
+      "client_cpu_avg_percent": 38.64901960784314
+    }
+  }
+}

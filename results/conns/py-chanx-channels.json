@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "target": "py-chanx-channels",
+    "variant": "py-chanx-channels",
+    "lang": "python",
+    "group": "python/django",
+    "role": "chanx",
+    "lib": "chanx",
+    "lib_version": "201.0.0",
+    "toolchain": "Python 3.14.2",
+    "protocol": "chanx",
+    "layer": "memory",
+    "threads": 1,
+    "date": "2026-12-15",
+    "platform": "Darwin arm64",
+    "cpu_count": 10,
+    "k6": "v2.2.0",
+    "hold_s": 15,
+    "ramp_s": 10,
+    "idle_baseline_mb": 64.26339285714286,
+    "kb_per_conn": 34.00691891891892,
+    "fit_intercept_mb": 68.14780405405405,
+    "fit_points": 3
+  },
+  "cells": {
+    "1000": {
+      "requested": 1000,
+      "opened": 1000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 101.109375,
+      "connect_avg_ms": 1.998,
+      "connect_p99_ms": 5.0,
+      "cpu_avg_percent": 6.435353535353536,
+      "client_cpu_avg_percent": 7.811111111111111
+    },
+    "4000": {
+      "requested": 4000,
+      "opened": 4000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 201.421875,
+      "connect_avg_ms": 5.25675,
+      "connect_p99_ms": 75.0,
+      "cpu_avg_percent": 15.036,
+      "client_cpu_avg_percent": 19.352
+    },
+    "8000": {
+      "requested": 8000,
+      "opened": 8000.0,
+      "failed": 0.0,
+      "peak_mem_mb": 333.640625,
+      "connect_avg_ms": 38.589,
+      "connect_p99_ms": 325.0,
+      "cpu_avg_percent": 31.537864077669905,
+      "client_cpu_avg_percent": 28.80873786407767
+    }
+  }
+}
