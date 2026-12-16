@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 118" width="760" height="118" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect x="210" y="4" width="10" height="10" rx="2" fill="#898781"/>
+<text x="226" y="13" fill="#c3c2b7">Baseline</text>
+<rect x="302" y="4" width="10" height="10" rx="2" fill="#3987e5"/>
+<text x="318" y="13" fill="#c3c2b7">chanx</text>
+<rect x="373" y="4" width="10" height="10" rx="2" fill="#d95926"/>
+<text x="389" y="13" fill="#c3c2b7">Alternative</text>
+<line x1="210" y1="28" x2="210" y2="112" stroke="#52514e"/>
+<text x="202" y="41" text-anchor="end" fill="#c3c2b7">go-raw-nethttp</text>
+<path d="M210 30h388.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="608.8" y="41" fill="#f0efec">87,412</text>
+<text x="202" y="63" text-anchor="end" fill="#c3c2b7">go-chanx-nethttp</text>
+<path d="M210 52h299.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#3987e5"/>
+<text x="519.5" y="63" fill="#f0efec">67,545</text>
+<text x="202" y="85" text-anchor="end" fill="#c3c2b7">go-centrifuge</text>
+<path d="M210 74h373.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#d95926"/>
+<text x="593.3" y="85" fill="#f0efec">83,958</text>
+<text x="202" y="107" text-anchor="end" fill="#c3c2b7">go-melody</text>
+<path d="M210 96h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#d95926"/>
+<text x="636.0" y="107" fill="#f0efec">93,469</text>
+</svg>

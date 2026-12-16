@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 162" width="760" height="162" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect x="210" y="4" width="10" height="10" rx="2" fill="#898781"/>
+<text x="226" y="13" fill="#c3c2b7">Baseline</text>
+<rect x="302" y="4" width="10" height="10" rx="2" fill="#3987e5"/>
+<text x="318" y="13" fill="#c3c2b7">chanx</text>
+<rect x="373" y="4" width="10" height="10" rx="2" fill="#d95926"/>
+<text x="389" y="13" fill="#c3c2b7">Alternative</text>
+<line x1="210" y1="28" x2="210" y2="156" stroke="#52514e"/>
+<text x="202" y="41" text-anchor="end" fill="#c3c2b7">go-raw-nethttp</text>
+<path d="M210 30h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="636.0" y="41" fill="#f0efec">176,312</text>
+<text x="202" y="63" text-anchor="end" fill="#c3c2b7">go-chanx-nethttp-memory</text>
+<path d="M210 52h162.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#3987e5"/>
+<text x="382.7" y="63" fill="#f0efec">70,000</text>
+<text x="202" y="85" text-anchor="end" fill="#c3c2b7">go-chanx-nethttp-redis</text>
+<path d="M210 74h218.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#3987e5"/>
+<text x="438.0" y="85" fill="#f0efec">93,188</text>
+<text x="202" y="107" text-anchor="end" fill="#c3c2b7">go-centrifuge-memory</text>
+<path d="M210 96h388.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#d95926"/>
+<text x="608.5" y="107" fill="#f0efec">164,750</text>
+<text x="202" y="129" text-anchor="end" fill="#c3c2b7">go-centrifuge-redis</text>
+<path d="M210 118h364.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#d95926"/>
+<text x="584.2" y="129" fill="#f0efec">154,562</text>
+<text x="202" y="151" text-anchor="end" fill="#c3c2b7">go-melody</text>
+<path d="M210 140h400.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#d95926"/>
+<text x="620.4" y="151" fill="#f0efec">169,750</text>
+</svg>

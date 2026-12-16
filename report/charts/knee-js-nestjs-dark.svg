@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 96" width="760" height="96" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect x="210" y="4" width="10" height="10" rx="2" fill="#898781"/>
+<text x="226" y="13" fill="#c3c2b7">Baseline</text>
+<rect x="302" y="4" width="10" height="10" rx="2" fill="#3987e5"/>
+<text x="318" y="13" fill="#c3c2b7">chanx</text>
+<line x1="210" y1="28" x2="210" y2="90" stroke="#52514e"/>
+<text x="202" y="41" text-anchor="end" fill="#c3c2b7">js-raw-nest</text>
+<path d="M210 30h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="636.0" y="41" fill="#f0efec">167,625</text>
+<text x="202" y="63" text-anchor="end" fill="#c3c2b7">js-chanx-nest-memory</text>
+<path d="M210 52h362.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#3987e5"/>
+<text x="582.6" y="63" fill="#f0efec">146,312</text>
+<text x="202" y="85" text-anchor="end" fill="#c3c2b7">js-chanx-nest-redis</text>
+<path d="M210 74h357.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#3987e5"/>
+<text x="577.9" y="85" fill="#f0efec">144,438</text>
+</svg>

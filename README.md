@@ -7,6 +7,16 @@ Each chanx implementation is measured inside its own stack: against a baseline w
 hand on the same framework, and against the alternatives its documentation names. The
 same three scenarios run on every server, driven by one load generator.
 
+## Results
+
+[RESULTS.md](RESULTS.md) has the summary across stacks, and links to a page per language
+with every target, its tables and its charts.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="report/charts/summary-echo-dark.svg">
+  <img alt="Echo messages per second, chanx and its baseline on each stack" src="report/charts/summary-echo-light.svg">
+</picture>
+
 ## What is compared
 
 | Stack | Baseline | chanx | Alternatives |
@@ -50,7 +60,7 @@ uv run bench echo
 uv run bench fanout
 uv run bench fanout --knee
 uv run bench conns
-uv run bench report                  # results/ -> RESULTS.md
+uv run bench report                  # results/ -> RESULTS.md and report/
 ```
 
 Every command takes the same filters:
@@ -118,10 +128,11 @@ mechanism (an editable install, a `replace` directive, a cargo `[patch]`, `pnpm 
 
 | Path | What |
 | --- | --- |
-| `bench/` | The harness: `matrix.py` lists the servers, one module per scenario, `report.py` |
+| `bench/` | The harness: `matrix.py` lists the servers, one module per scenario, `report.py` and `charts.py` |
 | `k6/` | One script per scenario, and `lib/protocols.js` with the protocol adapters |
 | `servers/<lang>/` | The servers of a language, with its lockfile |
 | `results/` | Result files, written by the scenarios |
+| `RESULTS.md`, `report/` | The summary across stacks, and a page per language with its charts |
 
 [CONTRIBUTING.md](CONTRIBUTING.md) says how to add a server.
 

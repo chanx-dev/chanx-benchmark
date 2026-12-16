@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 118" width="760" height="118" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect x="210" y="4" width="10" height="10" rx="2" fill="#898781"/>
+<text x="226" y="13" fill="#52514e">Baseline</text>
+<rect x="302" y="4" width="10" height="10" rx="2" fill="#2a78d6"/>
+<text x="318" y="13" fill="#52514e">chanx</text>
+<line x1="210" y1="28" x2="210" y2="112" stroke="#c3c2b7"/>
+<text x="202" y="41" text-anchor="end" fill="#52514e">py-raw-channels-memory</text>
+<path d="M210 30h167.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="387.5" y="41" fill="#0b0b0b">8,625</text>
+<text x="202" y="63" text-anchor="end" fill="#52514e">py-raw-channels-redis</text>
+<path d="M210 52h237.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="457.1" y="63" fill="#0b0b0b">12,125</text>
+<text x="202" y="85" text-anchor="end" fill="#52514e">py-chanx-channels-memory</text>
+<path d="M210 74h167.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="387.5" y="85" fill="#0b0b0b">8,625</text>
+<text x="202" y="107" text-anchor="end" fill="#52514e">py-chanx-channels-redis</text>
+<path d="M210 96h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="636.0" y="107" fill="#0b0b0b">21,125</text>
+</svg>

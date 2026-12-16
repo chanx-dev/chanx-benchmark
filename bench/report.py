@@ -1,4 +1,4 @@
-"""Write RESULTS.md from the result files."""
+"""Write RESULTS.md and a page per language from the result files."""
 
 from __future__ import annotations
 
@@ -6,11 +6,14 @@ import re
 from pathlib import Path
 from typing import Any
 
-from bench import results
-from bench.matrix import GROUPS
+from bench import charts, results
+from bench.charts import Bar
+from bench.matrix import GROUPS, LANGS, VARIANTS
 
 ROLE_ORDER = {"baseline": 0, "chanx": 1, "alternative": 2}
 Results = dict[str, dict[str, Any]]
+LANG_TITLES = {"python": "Python", "go": "Go", "rust": "Rust", "js": "JavaScript"}
+PAGES = "report"
 
 
 def _table(head: list[str], rows: list[list[str]], text: int = 2) -> str:
@@ -43,6 +46,10 @@ def _baseline(rows: list[tuple[str, dict[str, Any]]], meta: dict[str, Any]) -> d
     return None
 
 
+def _rate(cell: dict[str, Any]) -> str:
+    return f"{cell['msgs_per_sec']:,.0f}"
+
+
 def _echo_group(rows: list[tuple[str, dict[str, Any]]], labels: list[str]) -> str:
     first, last = labels[0], labels[-1]
     head = [
@@ -63,7 +70,7 @@ def _echo_group(rows: list[tuple[str, dict[str, Any]]], labels: list[str]) -> st
         for label in labels:
             cell = cells.get(label)
             rates.append(
-                f"{cell['msgs_per_sec']:,.0f}{' ⚠️' if cell['client_bound'] else ''}{' ❗' if cell['errors'] or cell.get('late_conns') else ''}"
+                f"{_rate(cell)}{' ⚠️' if cell['client_bound'] else ''}{' ❗' if cell['errors'] or cell.get('late_conns') else ''}"
                 if cell
                 else ""
             )
@@ -85,57 +92,59 @@ def _echo_group(rows: list[tuple[str, dict[str, Any]]], labels: list[str]) -> st
     return _table(head, body)
 
 
-def _echo(data: Results) -> str:
+def _echo(data: Results, groups: list[str], chart_dir: Path) -> str:
     out = [
         "## Echo\n",
         "Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6, not the server, was the limit; ❗ one where a connection failed, stalled or joined late.\n",
     ]
-    for group in GROUPS:
+    for group in groups:
         rows = _in_group(data, group)
-        if rows:
-            labels = _labels({name: result for name, result in rows})
-            out += [f"### {group}\n", _echo_group(rows, labels)]
-
-    chanx = [(name, result) for name, result in data.items() if result["meta"]["role"] == "chanx"]
-    if len(chanx) > 1:
-        label = _labels(dict(chanx))[0]
-        body = []
-        for name, result in sorted(chanx, key=lambda row: -row[1]["cells"].get(label, {}).get("msgs_per_sec", 0)):
-            cell, meta = result["cells"].get(label), result["meta"]
-            base = _baseline(_in_group(data, meta["group"]), meta)
-            if not cell:
-                continue
-            ratio = (
-                f"{cell['msgs_per_sec'] / base['cells'][label]['msgs_per_sec'] * 100:.0f}%"
-                if base and label in base["cells"]
-                else ""
-            )
-            body.append(
-                [
-                    f"`{name}`",
-                    _library(meta),
-                    meta["toolchain"],
-                    f"{cell['msgs_per_sec']:,.0f}",
-                    ratio,
-                    f"{cell['rtt_mean_ms']:.2f} ms",
-                ]
-            )
-        out += [
-            f"### chanx across languages ({label})\n",
-            _table(["target", "library", "runtime", "msg/s", "of its baseline", "mean RTT"], body, text=3),
+        if not rows:
+            continue
+        labels = _labels(dict(rows))
+        first = labels[0]
+        name = f"echo-{group.replace('/', '-')}"
+        bars = [
+            Bar(target, result["cells"][first]["msgs_per_sec"], result["meta"]["role"], _rate(result["cells"][first]))
+            for target, result in rows
+            if first in result["cells"]
         ]
-    return "\n".join(out)
+        charts.write(chart_dir, name, [("", bars)])
+        out += [
+            f"### {group}\n",
+            charts.picture(f"charts/{name}", f"Echo, messages per second at {first}, {group}"),
+            _echo_group(rows, labels),
+        ]
+    return "\n".join(out) if len(out) > 2 else ""
 
 
-def _fanout(data: Results) -> str:
+def _knee_rate(knee: dict[str, Any]) -> str:
+    return f"{'≥' if knee['load_generator_capped'] else ''}{knee['sustained_fanout_per_sec']:,.0f}"
+
+
+def _fanout(data: Results, groups: list[str], chart_dir: Path) -> str:
     out = ["## Fan-out\n"]
     matrix = [label for label in _labels(data) if not label.startswith("knee")]
     knees = _labels(data, "knee")
-    for group in GROUPS:
+    for group in groups:
         rows = _in_group(data, group)
         if not rows:
             continue
         out.append(f"### {group}\n")
+        if knees:
+            name = f"knee-{group.replace('/', '-')}"
+            bars = [
+                Bar(target, knee["sustained_fanout_per_sec"], result["meta"]["role"], _knee_rate(knee))
+                for target, result in rows
+                if (knee := result["cells"].get(knees[-1]))
+            ]
+            if bars:
+                charts.write(chart_dir, name, [("", bars)])
+                out.append(
+                    charts.picture(
+                        f"charts/{name}", f"Fan-out, messages per second still delivered in full, {knees[-1]}, {group}"
+                    )
+                )
         if matrix:
             body = []
             for name, result in rows:
@@ -164,9 +173,14 @@ def _fanout(data: Results) -> str:
                     if knee["publisher_backpressured"]
                     else "server"
                 )
-                rate = f"{'≥' if knee['load_generator_capped'] else ''}{knee['sustained_fanout_per_sec']:,.0f}"
                 body.append(
-                    [f"`{name}`", result["meta"]["layer"], rate, f"{knee['achieved_publish_per_sec']:,.0f}", limit]
+                    [
+                        f"`{name}`",
+                        result["meta"]["layer"],
+                        _knee_rate(knee),
+                        f"{knee['achieved_publish_per_sec']:,.0f}",
+                        limit,
+                    ]
                 )
             if body:
                 body.sort(key=lambda row: -float(re.sub(r"[^\d.]", "", row[2]) or 0))
@@ -174,15 +188,15 @@ def _fanout(data: Results) -> str:
                     f"Highest rate still delivered in full ({label}).\n",
                     _table(["target", "layer", "msg/s delivered", "publishes/s", "limited by"], body),
                 ]
-    return "\n".join(out)
+    return "\n".join(out) if len(out) > 1 else ""
 
 
-def _conns(data: Results) -> str:
+def _conns(data: Results, groups: list[str]) -> str:
     out = [
         "## Connections\n",
         "Idle connections: memory per connection from a fit across the counts, and handshake latency at the largest.\n",
     ]
-    for group in GROUPS:
+    for group in groups:
         rows = _in_group(data, group)
         if not rows:
             continue
@@ -204,7 +218,7 @@ def _conns(data: Results) -> str:
             f"### {group}\n",
             _table(["target", "library", "idle", "per connection", "connect p99", "failed"], body),
         ]
-    return "\n".join(out)
+    return "\n".join(out) if len(out) > 2 else ""
 
 
 def _environment(everything: list[Results]) -> str:
@@ -222,22 +236,149 @@ def _environment(everything: list[Results]) -> str:
     return "\n".join("| " + " | ".join(row) + " |" for row in [["", ""], ["---", "---"], *rows]) + "\n"
 
 
+def _pick(data: Results, variant: str, layer: str | None = None) -> dict[str, Any] | None:
+    for result in data.values():
+        meta = result["meta"]
+        if meta["variant"] == variant and meta["threads"] == 1 and layer in (None, meta["layer"]):
+            return result
+    return None
+
+
+def _group_baseline(data: Results, group: str) -> dict[str, Any] | None:
+    return next((result for _, result in _in_group(data, group) if result["meta"]["role"] == "baseline"), None)
+
+
+def _summary(echo: Results, fanout: Results, conns: Results, chart_dir: Path) -> str:
+    label = _labels(echo)[0]
+    matrix = [cell for cell in _labels(fanout) if not cell.startswith("knee")]
+    knees = _labels(fanout, "knee")
+    heavy, knee = (matrix[-1] if matrix else None), (knees[-1] if knees else None)
+    body, fan_body, echo_bars, knee_bars = [], [], [], []
+    for group in GROUPS:
+        for name, result in _in_group(echo, group):
+            meta, cell = result["meta"], result["cells"].get(label)
+            base = _group_baseline(echo, group)
+            if meta["role"] != "chanx" or meta["threads"] != 1 or not cell or not base or label not in base["cells"]:
+                continue
+            ratio = f"{cell['msgs_per_sec'] / base['cells'][label]['msgs_per_sec'] * 100:.0f}%"
+            layers = [_pick(fanout, name, layer) for layer in ("memory", "redis")]
+            delivered = [
+                f"{found['cells'][heavy]['delivery_ratio'] * 100:.0f}%" if found and heavy in found["cells"] else ""
+                for found in layers
+            ]
+            sustained = [
+                _knee_rate(found["cells"][knee]) if found and knee in found["cells"] else "" for found in layers
+            ]
+            mine, theirs = _pick(conns, name), _pick(conns, base["meta"]["variant"])
+            memory = (
+                f"{mine['meta']['kb_per_conn']:.1f} / {theirs['meta']['kb_per_conn']:.1f} KB" if mine and theirs else ""
+            )
+            body.append([group, _library(meta), meta["toolchain"], _rate(cell), ratio, memory])
+            fan_body.append([group, _library(meta), *delivered, *sustained])
+            echo_bars.append(
+                (
+                    group,
+                    [
+                        Bar(
+                            base["meta"]["lib"],
+                            base["cells"][label]["msgs_per_sec"],
+                            "baseline",
+                            _rate(base["cells"][label]),
+                        ),
+                        Bar(meta["lib"], cell["msgs_per_sec"], "chanx", f"{_rate(cell)} ({ratio})"),
+                    ],
+                )
+            )
+            fan_base = _group_baseline(fanout, group)
+            bars = [
+                Bar(
+                    f"{found['meta']['lib']}, {found['meta']['layer']}",
+                    found["cells"][knee]["sustained_fanout_per_sec"],
+                    found["meta"]["role"],
+                    _knee_rate(found["cells"][knee]),
+                )
+                for found in (fan_base, *layers)
+                if found and knee in found["cells"]
+            ]
+            if bars:
+                knee_bars.append((group, bars))
+    if not body:
+        return ""
+    out = [
+        "## chanx on each stack\n",
+        f"Echo at {label}. “Of baseline” compares chanx with the same framework's WebSocket API written by hand; "
+        "memory per connection is chanx / baseline.\n",
+        _table(["stack", "library", "runtime", "echo msg/s", "of baseline", "per connection"], body, text=3),
+    ]
+    charts.write(chart_dir, "summary-echo", echo_bars)
+    out.append(
+        charts.picture(
+            f"{PAGES}/charts/summary-echo", f"Echo messages per second at {label}, chanx and its baseline on each stack"
+        )
+    )
+    if knee_bars:
+        charts.write(chart_dir, "summary-knee", knee_bars)
+        out += [
+            "### Fan-out\n",
+            f"Share of owed frames delivered at {heavy}, and the highest rate still delivered in full ({knee}, msg/s). "
+            "≥ marks a rate the load generator could not exceed.\n",
+            _table(
+                [
+                    "stack",
+                    "library",
+                    *[f"delivered, {layer}" for layer in ("memory", "redis")],
+                    *[f"knee, {layer}" for layer in ("memory", "redis")],
+                ],
+                fan_body,
+            ),
+            charts.picture(
+                f"{PAGES}/charts/summary-knee",
+                f"Fan-out messages per second still delivered in full, {knee}, chanx layers and the baseline on each stack",
+            ),
+        ]
+    return "\n".join(out)
+
+
 def report(root: Path, out: Path) -> int:
     echo, fanout, conns = (results.load(scenario, root) for scenario in ("echo", "fanout", "conns"))
     if not (echo or fanout or conns):
         print(f"No results under {root}/.")
         return 1
+    pages = out.parent / PAGES
+    chart_dir = pages / "charts"
+    chart_dir.mkdir(parents=True, exist_ok=True)
+    for stale in [*pages.glob("*.md"), *chart_dir.glob("*.svg")]:
+        stale.unlink()
+
+    environment = _environment([echo, fanout, conns])
+    links = []
+    for lang in LANGS:
+        groups = [group for group in GROUPS if any(v.group == group and v.lang == lang for v in VARIANTS)]
+        sections = [_echo(echo, groups, chart_dir), _fanout(fanout, groups, chart_dir), _conns(conns, groups)]
+        if not any(sections):
+            continue
+        title = LANG_TITLES.get(lang, lang)
+        page = [
+            f"# {title} results\n",
+            f"Generated by `uv run bench report`. The summary across languages is in [RESULTS.md](../{out.name}); method and caveats are in [README.md](../README.md).\n",
+            environment,
+            *[section for section in sections if section],
+        ]
+        (pages / f"{lang}.md").write_text("\n".join(page))
+        links.append(f"- [{title}]({PAGES}/{lang}.md): {', '.join(f'`{group}`' for group in groups)}")
+
     parts = [
         "# Results\n",
         "Generated by `uv run bench report`. Method and caveats are in [README.md](README.md).\n",
-        _environment([echo, fanout, conns]),
+        environment,
     ]
     if echo:
-        parts.append(_echo(echo))
-    if fanout:
-        parts.append(_fanout(fanout))
-    if conns:
-        parts.append(_conns(conns))
+        parts.append(_summary(echo, fanout, conns, chart_dir))
+    parts += [
+        "## By language\n",
+        "Every target of a stack, with the baseline and the alternatives: echo, fan-out and connections.\n",
+        "\n".join(links) + "\n",
+    ]
     out.write_text("\n".join(parts))
-    print(f"Wrote {out}")
+    print(f"Wrote {out} and {pages}/")
     return 0

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 74" width="760" height="74" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect x="210" y="4" width="10" height="10" rx="2" fill="#898781"/>
+<text x="226" y="13" fill="#52514e">Baseline</text>
+<rect x="302" y="4" width="10" height="10" rx="2" fill="#2a78d6"/>
+<text x="318" y="13" fill="#52514e">chanx</text>
+<line x1="210" y1="28" x2="210" y2="68" stroke="#c3c2b7"/>
+<text x="202" y="41" text-anchor="end" fill="#52514e">js-raw-nest</text>
+<path d="M210 30h342.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="562.4" y="41" fill="#0b0b0b">62,475</text>
+<text x="202" y="63" text-anchor="end" fill="#52514e">js-chanx-nest</text>
+<path d="M210 52h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="636.0" y="63" fill="#0b0b0b">75,747</text>
+</svg>
