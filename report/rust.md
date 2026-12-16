@@ -15,6 +15,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 
 ### rust/axum
 
+Messages per second at 64B@50.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/echo-rust-axum-dark.svg">
   <img alt="Echo, messages per second at 64B@50, rust/axum" src="charts/echo-rust-axum-light.svg">
@@ -29,6 +31,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 ## Fan-out
 
 ### rust/axum
+
+Messages per second still delivered in full (knee@500sub); ≥ marks a rate the load generator could not exceed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/knee-rust-axum-dark.svg">

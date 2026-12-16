@@ -15,6 +15,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 
 ### python/fastapi
 
+Messages per second at 64B@50.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/echo-python-fastapi-dark.svg">
   <img alt="Echo, messages per second at 64B@50, python/fastapi" src="charts/echo-python-fastapi-light.svg">
@@ -27,6 +29,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 | `py-socketio` | python-socketio 5.20.0 | 26,530 | 26,011 | 19,949 | 48% | 1.88 ms | 57 ms | 99% | 136 MB |
 
 ### python/django
+
+Messages per second at 64B@50.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/echo-python-django-dark.svg">
@@ -41,6 +45,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 ## Fan-out
 
 ### python/fastapi
+
+Messages per second still delivered in full (knee@500sub); ≥ marks a rate the load generator could not exceed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/knee-python-fastapi-dark.svg">
@@ -84,6 +90,8 @@ Highest rate still delivered in full (knee@500sub).
 | `py-chanx-fastapi-memory` | memory | 61,000 | 122 | server |
 
 ### python/django
+
+Messages per second still delivered in full (knee@500sub); ≥ marks a rate the load generator could not exceed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/knee-python-django-dark.svg">

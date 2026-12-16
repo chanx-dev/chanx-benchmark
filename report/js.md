@@ -15,6 +15,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 
 ### js/node
 
+Messages per second at 64B@50.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/echo-js-node-dark.svg">
   <img alt="Echo, messages per second at 64B@50, js/node" src="charts/echo-js-node-light.svg">
@@ -27,6 +29,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 | `js-socketio` | Socket.IO 4.8.4 | 75,263 | 69,642 | 59,251 | 89% | 0.66 ms | 43 ms | 95% | 136 MB |
 
 ### js/nestjs
+
+Messages per second at 64B@50.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/echo-js-nestjs-dark.svg">
@@ -41,6 +45,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 ## Fan-out
 
 ### js/node
+
+Messages per second still delivered in full (knee@500sub); ≥ marks a rate the load generator could not exceed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/knee-js-node-dark.svg">
@@ -78,6 +84,8 @@ Highest rate still delivered in full (knee@500sub).
 | `js-chanx-ws-memory` | memory | 128,750 | 258 | publisher back-pressure |
 
 ### js/nestjs
+
+Messages per second still delivered in full (knee@500sub); ≥ marks a rate the load generator could not exceed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/knee-js-nestjs-dark.svg">

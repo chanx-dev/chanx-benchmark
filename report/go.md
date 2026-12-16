@@ -15,6 +15,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 
 ### go/net-http
 
+Messages per second at 64B@50.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/echo-go-net-http-dark.svg">
   <img alt="Echo, messages per second at 64B@50, go/net-http" src="charts/echo-go-net-http-light.svg">
@@ -30,6 +32,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 ## Fan-out
 
 ### go/net-http
+
+Messages per second still delivered in full (knee@500sub); ≥ marks a rate the load generator could not exceed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/knee-go-net-http-dark.svg">

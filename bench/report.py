@@ -112,6 +112,7 @@ def _echo(data: Results, groups: list[str], chart_dir: Path) -> str:
         charts.write(chart_dir, name, [("", bars)])
         out += [
             f"### {group}\n",
+            f"Messages per second at {first}.\n",
             charts.picture(f"charts/{name}", f"Echo, messages per second at {first}, {group}"),
             _echo_group(rows, labels),
         ]
@@ -140,11 +141,12 @@ def _fanout(data: Results, groups: list[str], chart_dir: Path) -> str:
             ]
             if bars:
                 charts.write(chart_dir, name, [("", bars)])
-                out.append(
+                out += [
+                    f"Messages per second still delivered in full ({knees[-1]}); ≥ marks a rate the load generator could not exceed.\n",
                     charts.picture(
                         f"charts/{name}", f"Fan-out, messages per second still delivered in full, {knees[-1]}, {group}"
-                    )
-                )
+                    ),
+                ]
         if matrix:
             body = []
             for name, result in rows:
