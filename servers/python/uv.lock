@@ -188,14 +188,14 @@ wheels = [
 
 [[package]]
 name = "chanx"
-version = "201.0.0"
+version = "201.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/06/a2/0f6c7039ccf385a3f38e6935c71a08f215bdcdb5c50127811c895761ae5b/chanx-201.0.0.tar.gz", hash = "sha256:4dfc43bed26e6d37c2d566fcab30ef6b430b3ac3f9066fef4f4dd6cf8468713f", size = 96171, upload-time = "2026-12-14T17:03:03.856Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d0/54/9f36298e88d7c35bd3f39a809084c401d51aa97268b0e2454d01fc37c030/chanx-201.0.2.tar.gz", hash = "sha256:f772dd7d4f496e20e86d3251daa85e426053851baabf999b8f22d89485866e3c", size = 96246, upload-time = "2026-12-16T15:45:43.008Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/06/49/d04a31bd2c3e0afdb75f26323f26c17fd66cb6701be3b666f0ede31117d3/chanx-201.0.0-py3-none-any.whl", hash = "sha256:6b0d0571f182585cb28bbb849c495b7e4ba99ecc6e8a553374a30ae6a3984ed6", size = 124235, upload-time = "2026-12-14T17:03:02.432Z" },
+    { url = "https://files.pythonhosted.org/packages/61/24/299b7b6f68e1071e3283aea2ceeb2bf17cb7d3dde0a7df81edc6f37f8c2c/chanx-201.0.2-py3-none-any.whl", hash = "sha256:c4dabd2d494064ce2731e7e1df6ca597ece492bdd6c83ec7092ff3644180effe", size = 124320, upload-time = "2026-12-16T15:45:41.707Z" },
 ]
 
 [package.optional-dependencies]
@@ -238,10 +238,10 @@ requires-dist = [
     { name = "broadcaster", extras = ["redis"], specifier = ">=0.3.1" },
     { name = "channels", specifier = ">=4,<5" },
     { name = "channels-redis", specifier = ">=4,<5" },
-    { name = "chanx", extras = ["channels", "fast-channels"], specifier = "==201.0.0" },
+    { name = "chanx", extras = ["channels", "fast-channels"], specifier = "==201.0.2" },
     { name = "django", specifier = ">=5.2" },
     { name = "djangorestframework", specifier = ">=3,<4" },
-    { name = "fast-channels", extras = ["redis"], specifier = ">=1.0.2" },
+    { name = "fast-channels", extras = ["redis"], specifier = ">=1.1.1" },
     { name = "fastapi", specifier = ">=0.118" },
     { name = "python-socketio", specifier = ">=5.13" },
     { name = "redis", specifier = ">=5" },
@@ -357,14 +357,14 @@ wheels = [
 
 [[package]]
 name = "fast-channels"
-version = "1.1.0"
+version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asgiref" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a4/ab/63f329a23508c1a885f79cc169b92dd2bc6e6bcbc3432a7fd983a900bda2/fast_channels-1.1.0.tar.gz", hash = "sha256:a1c7d8b725af5a6f1b378ed4dc418df6c3c1b23f348d3b4d5ecfae21eb5b60b2", size = 36731, upload-time = "2025-12-13T15:17:31.553Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/70/a8/ad594002c28a4d21b4eedf043d0150fab303b8a5f8648a517506372c0e27/fast_channels-1.1.1.tar.gz", hash = "sha256:f8be92011e0996b0dbad249ad4ed7a3e52174922db592d84d717aedc67d8d5e0", size = 37126, upload-time = "2026-12-16T13:56:12.693Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/ce/cdabbf9453f2fab19519d2f1f91cc6032a573d7bc8c15fdea3d6fd1ebb83/fast_channels-1.1.0-py3-none-any.whl", hash = "sha256:a5e31074d169b6278c891304b9314c055dc90b2d5f211e6f2ebd16fb888419c9", size = 49045, upload-time = "2025-12-13T15:17:29.968Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/32/6ea63e736ebda983d06e22780bd4192d26e2fa45093b558998e6c217f16a/fast_channels-1.1.1-py3-none-any.whl", hash = "sha256:87cbc3155a4f8f727aa2e051df6a445ad85dee4421d9a8a4cadefed8a1d5537c", size = 49441, upload-time = "2026-12-16T13:56:11.433Z" },
 ]
 
 [package.optional-dependencies]
