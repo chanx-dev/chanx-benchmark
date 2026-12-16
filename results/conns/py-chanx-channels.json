@@ -6,20 +6,20 @@
     "group": "python/django",
     "role": "chanx",
     "lib": "chanx",
-    "lib_version": "201.0.0",
+    "lib_version": "201.0.2",
     "toolchain": "Python 3.14.2",
     "protocol": "chanx",
     "layer": "memory",
     "threads": 1,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "platform": "Darwin arm64",
     "cpu_count": 10,
     "k6": "v2.2.0",
     "hold_s": 15,
     "ramp_s": 10,
-    "idle_baseline_mb": 64.26339285714286,
-    "kb_per_conn": 34.00691891891892,
-    "fit_intercept_mb": 68.14780405405405,
+    "idle_baseline_mb": 63.86607142857143,
+    "kb_per_conn": 35.81427027027027,
+    "fit_intercept_mb": 65.9005489864865,
     "fit_points": 3
   },
   "cells": {
@@ -27,31 +27,31 @@
       "requested": 1000,
       "opened": 1000.0,
       "failed": 0.0,
-      "peak_mem_mb": 101.109375,
-      "connect_avg_ms": 1.998,
+      "peak_mem_mb": 100.859375,
+      "connect_avg_ms": 2.179,
       "connect_p99_ms": 5.0,
-      "cpu_avg_percent": 6.435353535353536,
-      "client_cpu_avg_percent": 7.811111111111111
+      "cpu_avg_percent": 6.5360000000000005,
+      "client_cpu_avg_percent": 8.225
     },
     "4000": {
       "requested": 4000,
       "opened": 4000.0,
       "failed": 0.0,
-      "peak_mem_mb": 201.421875,
-      "connect_avg_ms": 5.25675,
-      "connect_p99_ms": 75.0,
-      "cpu_avg_percent": 15.036,
-      "client_cpu_avg_percent": 19.352
+      "peak_mem_mb": 205.828125,
+      "connect_avg_ms": 6.1445,
+      "connect_p99_ms": 72.0,
+      "cpu_avg_percent": 16.484158415841584,
+      "client_cpu_avg_percent": 18.547524752475248
     },
     "8000": {
       "requested": 8000,
       "opened": 8000.0,
       "failed": 0.0,
-      "peak_mem_mb": 333.640625,
-      "connect_avg_ms": 38.589,
-      "connect_p99_ms": 325.0,
-      "cpu_avg_percent": 31.537864077669905,
-      "client_cpu_avg_percent": 28.80873786407767
+      "peak_mem_mb": 345.6875,
+      "connect_avg_ms": 23.182625,
+      "connect_p99_ms": 121.0,
+      "cpu_avg_percent": 30.674999999999997,
+      "client_cpu_avg_percent": 29.998076923076926
     }
   }
 }

@@ -11,15 +11,15 @@
     "protocol": "socketio",
     "layer": "memory",
     "threads": 1,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "platform": "Darwin arm64",
     "cpu_count": 10,
     "k6": "v2.2.0",
     "hold_s": 15,
     "ramp_s": 10,
-    "idle_baseline_mb": 64.64732142857143,
-    "kb_per_conn": 58.2774054054054,
-    "fit_intercept_mb": 36.05004222972972,
+    "idle_baseline_mb": 64.97544642857143,
+    "kb_per_conn": 57.83891891891892,
+    "fit_intercept_mb": 37.78061655405406,
     "fit_points": 3
   },
   "cells": {
@@ -27,31 +27,31 @@
       "requested": 1000,
       "opened": 1000.0,
       "failed": 0.0,
-      "peak_mem_mb": 104.296875,
-      "connect_avg_ms": 2.142,
-      "connect_p99_ms": 7.0,
-      "cpu_avg_percent": 6.243434343434344,
-      "client_cpu_avg_percent": 8.562626262626264
+      "peak_mem_mb": 104.859375,
+      "connect_avg_ms": 1.944,
+      "connect_p99_ms": 7.009999999999991,
+      "cpu_avg_percent": 5.329,
+      "client_cpu_avg_percent": 8.163
     },
     "4000": {
       "requested": 4000,
       "opened": 4000.0,
       "failed": 0.0,
-      "peak_mem_mb": 243.859375,
-      "connect_avg_ms": 2.35275,
-      "connect_p99_ms": 43.00999999999996,
-      "cpu_avg_percent": 13.509,
-      "client_cpu_avg_percent": 22.507
+      "peak_mem_mb": 245.171875,
+      "connect_avg_ms": 2.4385,
+      "connect_p99_ms": 50.0,
+      "cpu_avg_percent": 12.877227722772277,
+      "client_cpu_avg_percent": 21.46039603960396
     },
     "8000": {
       "requested": 8000,
       "opened": 8000.0,
       "failed": 0.0,
-      "peak_mem_mb": 499.84375,
-      "connect_avg_ms": 6.45625,
-      "connect_p99_ms": 120.0,
-      "cpu_avg_percent": 17.55841584158416,
-      "client_cpu_avg_percent": 36.665346534653466
+      "peak_mem_mb": 497.59375,
+      "connect_avg_ms": 8.71475,
+      "connect_p99_ms": 176.0,
+      "cpu_avg_percent": 21.050943396226415,
+      "client_cpu_avg_percent": 34.132075471698116
     }
   }
 }

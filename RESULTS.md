@@ -17,16 +17,16 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 
 | target | library | msg/s 64B@50 | msg/s 64B@200 | msg/s 64B@1000 | of baseline | mean RTT 64B@50 | p99 64B@1000 | CPU | memory |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `py-raw-fastapi` | FastAPI WebSocket 0.168.1 | 55,539 | 49,979 | 42,200 | 100% | 0.90 ms | 42 ms | 98% | 91 MB |
-| `py-chanx-fastapi` | chanx 201.0.0 | 30,004 | 28,442 | 20,454 | 54% | 1.67 ms | 74 ms | 99% | 109 MB |
-| `py-socketio` | python-socketio 5.20.0 | 25,203 | 25,265 | 19,137 | 45% | 1.98 ms | 61 ms | 97% | 138 MB |
+| `py-raw-fastapi` | FastAPI WebSocket 0.168.1 | 54,986 | 54,208 | 43,892 | 100% | 0.91 ms | 40 ms | 96% | 91 MB |
+| `py-chanx-fastapi` | chanx 201.0.2 | 37,079 | 32,702 | 26,281 | 67% | 1.35 ms | 55 ms | 99% | 111 MB |
+| `py-socketio` | python-socketio 5.20.0 | 26,530 | 26,011 | 19,949 | 48% | 1.88 ms | 57 ms | 99% | 136 MB |
 
 ### python/django
 
 | target | library | msg/s 64B@50 | msg/s 64B@200 | msg/s 64B@1000 | of baseline | mean RTT 64B@50 | p99 64B@1000 | CPU | memory |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `py-raw-channels` | Django Channels 4.3.2 | 18,798 | 18,958 | 16,108 | 100% | 2.66 ms | 77 ms | 99% | 104 MB |
-| `py-chanx-channels` | chanx 201.0.0 | 16,145 | 16,390 | 13,273 | 86% | 3.10 ms | 98 ms | 99% | 107 MB |
+| `py-raw-channels` | Django Channels 4.3.2 | 19,283 | 19,956 | 16,953 | 100% | 2.59 ms | 68 ms | 98% | 105 MB |
+| `py-chanx-channels` | chanx 201.0.2 | 17,334 | 17,128 | 14,389 | 90% | 2.88 ms | 87 ms | 99% | 107 MB |
 
 ### go/net-http
 
@@ -68,8 +68,8 @@ Closed-loop request and reply, median of the runs. ⚠️ marks a cell where k6,
 | `js-chanx-ws` | chanx-js 201.0.0 | Node 22.17.0 | 78,048 | 92% | 0.64 ms |
 | `js-chanx-nest` | chanx-js for NestJS 201.0.0 | Node 22.17.0 | 75,747 | 121% | 0.66 ms |
 | `go-chanx-nethttp` | chanx-go 201.0.1 | Go 1.26.4 | 67,545 | 77% | 0.74 ms |
-| `py-chanx-fastapi` | chanx 201.0.0 | Python 3.14.2 | 30,004 | 54% | 1.67 ms |
-| `py-chanx-channels` | chanx 201.0.0 | Python 3.14.2 | 16,145 | 86% | 3.10 ms |
+| `py-chanx-fastapi` | chanx 201.0.2 | Python 3.14.2 | 37,079 | 67% | 1.35 ms |
+| `py-chanx-channels` | chanx 201.0.2 | Python 3.14.2 | 17,334 | 90% | 2.88 ms |
 
 ## Fan-out
 
@@ -80,36 +80,36 @@ Share of owed frames delivered, one publisher at a fixed rate.
 | target | layer | 100sub@50/s | 100sub@200/s | 500sub@50/s | 500sub@200/s |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `py-raw-fastapi` | local | 100% | 100% | 100% | 100% |
-| `py-chanx-fastapi-memory` | memory | 100% | 100% | 34% | 3% |
-| `py-chanx-fastapi-redis` | redis | 100% | 100% | 100% | 53% |
+| `py-chanx-fastapi-memory` | memory | 100% | 100% | 100% | 74% |
+| `py-chanx-fastapi-redis` | redis | 100% | 100% | 100% | 83% |
 | `py-broadcaster-memory` | memory | 100% | 100% | 100% | 100% |
-| `py-broadcaster-redis` | redis | 100% | 100% | 100% | 100% |
+| `py-broadcaster-redis` | redis | 100% | 100% | 100% | 77% |
 | `py-socketio-memory` | memory | 100% | 100% | 100% | 87% |
-| `py-socketio-redis` | redis | 100% | 100% | 100% | 90% |
+| `py-socketio-redis` | redis | 100% | 100% | 100% | 89% |
 
 Highest rate still delivered in full (knee@100sub).
 
 | target | layer | msg/s delivered | publishes/s | limited by |
 | --- | --- | ---: | ---: | ---: |
-| `py-socketio-memory` | memory | ≥93,800 | 938 | load generator |
-| `py-broadcaster-redis` | redis | ≥92,425 | 924 | load generator |
-| `py-broadcaster-memory` | memory | ≥92,375 | 924 | load generator |
-| `py-raw-fastapi` | local | ≥87,725 | 877 | load generator |
-| `py-chanx-fastapi-redis` | redis | 47,538 | 475 | server |
-| `py-socketio-redis` | redis | 44,925 | 449 | publisher back-pressure |
-| `py-chanx-fastapi-memory` | memory | 17,600 | 176 | publisher back-pressure |
+| `py-broadcaster-memory` | memory | ≥92,400 | 924 | load generator |
+| `py-broadcaster-redis` | redis | ≥92,400 | 924 | load generator |
+| `py-socketio-memory` | memory | ≥90,912 | 909 | load generator |
+| `py-raw-fastapi` | local | ≥88,450 | 884 | load generator |
+| `py-chanx-fastapi-redis` | redis | 47,975 | 480 | server |
+| `py-socketio-redis` | redis | 46,425 | 464 | server |
+| `py-chanx-fastapi-memory` | memory | 45,425 | 454 | server |
 
 Highest rate still delivered in full (knee@500sub).
 
 | target | layer | msg/s delivered | publishes/s | limited by |
 | --- | --- | ---: | ---: | ---: |
-| `py-raw-fastapi` | local | 159,500 | 319 | publisher back-pressure |
-| `py-broadcaster-memory` | memory | 143,688 | 288 | publisher back-pressure |
-| `py-broadcaster-redis` | redis | 95,188 | 190 | server |
-| `py-socketio-memory` | memory | 80,375 | 161 | server |
-| `py-socketio-redis` | redis | 79,938 | 160 | server |
-| `py-chanx-fastapi-redis` | redis | 48,438 | 97 | server |
-| `py-chanx-fastapi-memory` | memory | 12,000 | 24 | server |
+| `py-raw-fastapi` | local | 163,875 | 329 | publisher back-pressure |
+| `py-broadcaster-memory` | memory | 144,875 | 290 | publisher back-pressure |
+| `py-broadcaster-redis` | redis | 95,375 | 191 | server |
+| `py-socketio-memory` | memory | 80,562 | 161 | server |
+| `py-socketio-redis` | redis | 80,375 | 161 | server |
+| `py-chanx-fastapi-redis` | redis | 69,750 | 140 | server |
+| `py-chanx-fastapi-memory` | memory | 61,000 | 122 | server |
 
 ### python/django
 
@@ -117,26 +117,26 @@ Share of owed frames delivered, one publisher at a fixed rate.
 
 | target | layer | 100sub@50/s | 100sub@200/s | 500sub@50/s | 500sub@200/s |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `py-raw-channels-memory` | memory | 100% | 95% | 47% | 13% |
-| `py-raw-channels-redis` | redis | 100% | 97% | 89% | 25% |
-| `py-chanx-channels-memory` | memory | 100% | 91% | 34% | 5% |
-| `py-chanx-channels-redis` | redis | 100% | 78% | 91% | 18% |
+| `py-raw-channels-memory` | memory | 100% | 98% | 50% | 11% |
+| `py-raw-channels-redis` | redis | 100% | 89% | 82% | 20% |
+| `py-chanx-channels-memory` | memory | 100% | 91% | 35% | 3% |
+| `py-chanx-channels-redis` | redis | 100% | 58% | 85% | 15% |
 
 Highest rate still delivered in full (knee@100sub).
 
 | target | layer | msg/s delivered | publishes/s | limited by |
 | --- | --- | ---: | ---: | ---: |
-| `py-raw-channels-memory` | memory | 15,862 | 159 | server |
-| `py-chanx-channels-memory` | memory | 15,825 | 158 | server |
-| `py-chanx-channels-redis` | redis | 13,575 | 136 | server |
-| `py-raw-channels-redis` | redis | 11,888 | 119 | server |
+| `py-raw-channels-memory` | memory | 15,950 | 160 | server |
+| `py-chanx-channels-memory` | memory | 13,212 | 132 | server |
+| `py-chanx-channels-redis` | redis | 9,600 | 96 | server |
+| `py-raw-channels-redis` | redis | 9,425 | 94 | server |
 
 Highest rate still delivered in full (knee@500sub).
 
 | target | layer | msg/s delivered | publishes/s | limited by |
 | --- | --- | ---: | ---: | ---: |
-| `py-raw-channels-redis` | redis | 12,062 | 24 | server |
-| `py-chanx-channels-redis` | redis | 12,000 | 24 | server |
+| `py-chanx-channels-redis` | redis | 21,125 | 42 | server |
+| `py-raw-channels-redis` | redis | 12,125 | 24 | server |
 | `py-raw-channels-memory` | memory | 8,625 | 17 | server |
 | `py-chanx-channels-memory` | memory | 8,625 | 17 | server |
 
@@ -273,16 +273,16 @@ Idle connections: memory per connection from a fit across the counts, and handsh
 
 | target | library | idle | per connection | connect p99 | failed |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `py-raw-fastapi` | FastAPI WebSocket 0.168.1 | 54 MB | 32.9 KB | 52 ms | 0 |
-| `py-chanx-fastapi` | chanx 201.0.0 | 71 MB | 31.8 KB | 83 ms | 0 |
-| `py-socketio` | python-socketio 5.20.0 | 65 MB | 58.3 KB | 120 ms | 0 |
+| `py-raw-fastapi` | FastAPI WebSocket 0.168.1 | 53 MB | 33.0 KB | 75 ms | 0 |
+| `py-chanx-fastapi` | chanx 201.0.2 | 69 MB | 31.7 KB | 48 ms | 0 |
+| `py-socketio` | python-socketio 5.20.0 | 65 MB | 57.8 KB | 176 ms | 0 |
 
 ### python/django
 
 | target | library | idle | per connection | connect p99 | failed |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `py-raw-channels` | Django Channels 4.3.2 | 64 MB | 34.2 KB | 266 ms | 0 |
-| `py-chanx-channels` | chanx 201.0.0 | 64 MB | 34.0 KB | 325 ms | 0 |
+| `py-raw-channels` | Django Channels 4.3.2 | 64 MB | 31.0 KB | 261 ms | 0 |
+| `py-chanx-channels` | chanx 201.0.2 | 64 MB | 35.8 KB | 121 ms | 0 |
 
 ### go/net-http
 
