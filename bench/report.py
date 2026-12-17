@@ -277,21 +277,27 @@ def _summary(echo: Results, fanout: Results, conns: Results, chart_dir: Path) ->
             )
             body.append([group, _library(meta), meta["toolchain"], _rate(cell), ratio, memory])
             fan_body.append([group, _library(meta), *delivered, *sustained])
+            base_rate = base["cells"][label]["msgs_per_sec"]
             echo_bars.append(
                 (
                     group,
                     [
                         Bar(
-                            base["meta"]["lib"],
-                            base["cells"][label]["msgs_per_sec"],
-                            "baseline",
-                            _rate(base["cells"][label]),
-                        ),
-                        Bar(meta["lib"], cell["msgs_per_sec"], "chanx", f"{_rate(cell)} ({ratio})"),
+                            other["meta"]["lib"],
+                            other["cells"][label]["msgs_per_sec"],
+                            other["meta"]["role"],
+                            _rate(other["cells"][label])
+                            + (
+                                ""
+                                if other is base
+                                else f" ({other['cells'][label]['msgs_per_sec'] / base_rate * 100:.0f}%)"
+                            ),
+                        )
+                        for _, other in _in_group(echo, group)
+                        if other["meta"]["threads"] == 1 and label in other["cells"]
                     ],
                 )
             )
-            fan_base = _group_baseline(fanout, group)
             bars = [
                 Bar(
                     f"{found['meta']['lib']}, {found['meta']['layer']}",
@@ -299,8 +305,8 @@ def _summary(echo: Results, fanout: Results, conns: Results, chart_dir: Path) ->
                     found["meta"]["role"],
                     _knee_rate(found["cells"][knee]),
                 )
-                for found in (fan_base, *layers)
-                if found and knee in found["cells"]
+                for _, found in _in_group(fanout, group)
+                if found["meta"]["threads"] == 1 and knee in found["cells"]
             ]
             if bars:
                 knee_bars.append((group, bars))
@@ -311,11 +317,12 @@ def _summary(echo: Results, fanout: Results, conns: Results, chart_dir: Path) ->
         f"Echo at {label}. “Of baseline” compares chanx with the same framework's WebSocket API written by hand; "
         "memory per connection is chanx / baseline.\n",
         _table(["stack", "library", "runtime", "echo msg/s", "of baseline", "per connection"], body, text=3),
+        f"Every library of each stack at {label}, in messages per second, with its share of the baseline.\n",
     ]
     charts.write(chart_dir, "summary-echo", echo_bars)
     out.append(
         charts.picture(
-            f"{PAGES}/charts/summary-echo", f"Echo messages per second at {label}, chanx and its baseline on each stack"
+            f"{PAGES}/charts/summary-echo", f"Echo messages per second at {label}, every library on each stack"
         )
     )
     if knee_bars:
@@ -335,7 +342,7 @@ def _summary(echo: Results, fanout: Results, conns: Results, chart_dir: Path) ->
             ),
             charts.picture(
                 f"{PAGES}/charts/summary-knee",
-                f"Fan-out messages per second still delivered in full, {knee}, chanx layers and the baseline on each stack",
+                f"Fan-out messages per second still delivered in full, {knee}, every library and layer on each stack",
             ),
         ]
     return "\n".join(out)

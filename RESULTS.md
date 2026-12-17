@@ -22,9 +22,11 @@ Echo at 64B@50. “Of baseline” compares chanx with the same framework's WebSo
 | js/node | chanx-js 201.0.0 | Node 22.17.0 | 78,048 | 92% | 12.0 / 8.0 KB |
 | js/nestjs | chanx-js for NestJS 201.0.0 | Node 22.17.0 | 75,747 | 121% | 8.8 / 13.9 KB |
 
+Every library of each stack at 64B@50, in messages per second, with its share of the baseline.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="report/charts/summary-echo-dark.svg">
-  <img alt="Echo messages per second at 64B@50, chanx and its baseline on each stack" src="report/charts/summary-echo-light.svg">
+  <img alt="Echo messages per second at 64B@50, every library on each stack" src="report/charts/summary-echo-light.svg">
 </picture>
 
 ### Fan-out
@@ -42,7 +44,7 @@ Share of owed frames delivered at 500sub@200/s, and the highest rate still deliv
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="report/charts/summary-knee-dark.svg">
-  <img alt="Fan-out messages per second still delivered in full, knee@500sub, chanx layers and the baseline on each stack" src="report/charts/summary-knee-light.svg">
+  <img alt="Fan-out messages per second still delivered in full, knee@500sub, every library and layer on each stack" src="report/charts/summary-knee-light.svg">
 </picture>
 
 ## By language

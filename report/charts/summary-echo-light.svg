@@ -1,54 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" width="760" height="488" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 598" width="760" height="598" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
 <rect x="210" y="4" width="10" height="10" rx="2" fill="#898781"/>
 <text x="226" y="13" fill="#52514e">Baseline</text>
 <rect x="302" y="4" width="10" height="10" rx="2" fill="#2a78d6"/>
 <text x="318" y="13" fill="#52514e">chanx</text>
+<rect x="373" y="4" width="10" height="10" rx="2" fill="#eb6834"/>
+<text x="389" y="13" fill="#52514e">Alternative</text>
 <text x="202" y="45" text-anchor="end" font-weight="600" fill="#0b0b0b">python/fastapi</text>
-<line x1="210" y1="52" x2="210" y2="92" stroke="#c3c2b7"/>
+<line x1="210" y1="52" x2="210" y2="114" stroke="#c3c2b7"/>
 <text x="202" y="65" text-anchor="end" fill="#52514e">FastAPI WebSocket</text>
 <path d="M210 54h230.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
 <text x="450.7" y="65" fill="#0b0b0b">54,986</text>
 <text x="202" y="87" text-anchor="end" fill="#52514e">chanx</text>
 <path d="M210 76h154.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
 <text x="374.3" y="87" fill="#0b0b0b">37,079 (67%)</text>
-<text x="202" y="123" text-anchor="end" font-weight="600" fill="#0b0b0b">python/django</text>
-<line x1="210" y1="130" x2="210" y2="170" stroke="#c3c2b7"/>
-<text x="202" y="143" text-anchor="end" fill="#52514e">Django Channels</text>
-<path d="M210 132h78.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
-<text x="298.3" y="143" fill="#0b0b0b">19,283</text>
-<text x="202" y="165" text-anchor="end" fill="#52514e">chanx</text>
-<path d="M210 154h70.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
-<text x="290.0" y="165" fill="#0b0b0b">17,334 (90%)</text>
-<text x="202" y="201" text-anchor="end" font-weight="600" fill="#0b0b0b">go/net-http</text>
-<line x1="210" y1="208" x2="210" y2="248" stroke="#c3c2b7"/>
-<text x="202" y="221" text-anchor="end" fill="#52514e">coder/websocket</text>
-<path d="M210 210h369.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
-<text x="589.1" y="221" fill="#0b0b0b">87,412</text>
-<text x="202" y="243" text-anchor="end" fill="#52514e">chanx-go</text>
-<path d="M210 232h284.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
-<text x="504.3" y="243" fill="#0b0b0b">67,545 (77%)</text>
-<text x="202" y="279" text-anchor="end" font-weight="600" fill="#0b0b0b">rust/axum</text>
-<line x1="210" y1="286" x2="210" y2="326" stroke="#c3c2b7"/>
-<text x="202" y="299" text-anchor="end" fill="#52514e">axum WebSocket</text>
-<path d="M210 288h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
-<text x="636.0" y="299" fill="#0b0b0b">98,393</text>
-<text x="202" y="321" text-anchor="end" fill="#52514e">chanx-rs</text>
-<path d="M210 310h344.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
-<text x="564.7" y="321" fill="#0b0b0b">81,681 (83%)</text>
-<text x="202" y="357" text-anchor="end" font-weight="600" fill="#0b0b0b">js/node</text>
-<line x1="210" y1="364" x2="210" y2="404" stroke="#c3c2b7"/>
-<text x="202" y="377" text-anchor="end" fill="#52514e">ws</text>
-<path d="M210 366h356.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
-<text x="576.4" y="377" fill="#0b0b0b">84,432</text>
-<text x="202" y="399" text-anchor="end" fill="#52514e">chanx-js</text>
-<path d="M210 388h329.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
-<text x="549.2" y="399" fill="#0b0b0b">78,048 (92%)</text>
-<text x="202" y="435" text-anchor="end" font-weight="600" fill="#0b0b0b">js/nestjs</text>
-<line x1="210" y1="442" x2="210" y2="482" stroke="#c3c2b7"/>
-<text x="202" y="455" text-anchor="end" fill="#52514e">NestJS gateway (ws)</text>
-<path d="M210 444h262.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
-<text x="482.7" y="455" fill="#0b0b0b">62,475</text>
-<text x="202" y="477" text-anchor="end" fill="#52514e">chanx-js for NestJS</text>
-<path d="M210 466h319.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
-<text x="539.3" y="477" fill="#0b0b0b">75,747 (121%)</text>
+<text x="202" y="109" text-anchor="end" fill="#52514e">python-socketio</text>
+<path d="M210 98h109.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#eb6834"/>
+<text x="329.2" y="109" fill="#0b0b0b">26,530 (48%)</text>
+<text x="202" y="145" text-anchor="end" font-weight="600" fill="#0b0b0b">python/django</text>
+<line x1="210" y1="152" x2="210" y2="192" stroke="#c3c2b7"/>
+<text x="202" y="165" text-anchor="end" fill="#52514e">Django Channels</text>
+<path d="M210 154h78.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="298.3" y="165" fill="#0b0b0b">19,283</text>
+<text x="202" y="187" text-anchor="end" fill="#52514e">chanx</text>
+<path d="M210 176h70.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="290.0" y="187" fill="#0b0b0b">17,334 (90%)</text>
+<text x="202" y="223" text-anchor="end" font-weight="600" fill="#0b0b0b">go/net-http</text>
+<line x1="210" y1="230" x2="210" y2="314" stroke="#c3c2b7"/>
+<text x="202" y="243" text-anchor="end" fill="#52514e">coder/websocket</text>
+<path d="M210 232h369.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="589.1" y="243" fill="#0b0b0b">87,412</text>
+<text x="202" y="265" text-anchor="end" fill="#52514e">chanx-go</text>
+<path d="M210 254h284.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="504.3" y="265" fill="#0b0b0b">67,545 (77%)</text>
+<text x="202" y="287" text-anchor="end" fill="#52514e">Centrifuge</text>
+<path d="M210 276h354.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#eb6834"/>
+<text x="574.4" y="287" fill="#0b0b0b">83,958 (96%)</text>
+<text x="202" y="309" text-anchor="end" fill="#52514e">melody</text>
+<path d="M210 298h395.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#eb6834"/>
+<text x="615.0" y="309" fill="#0b0b0b">93,469 (107%)</text>
+<text x="202" y="345" text-anchor="end" font-weight="600" fill="#0b0b0b">rust/axum</text>
+<line x1="210" y1="352" x2="210" y2="414" stroke="#c3c2b7"/>
+<text x="202" y="365" text-anchor="end" fill="#52514e">axum WebSocket</text>
+<path d="M210 354h416.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="636.0" y="365" fill="#0b0b0b">98,393</text>
+<text x="202" y="387" text-anchor="end" fill="#52514e">chanx-rs</text>
+<path d="M210 376h344.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="564.7" y="387" fill="#0b0b0b">81,681 (83%)</text>
+<text x="202" y="409" text-anchor="end" fill="#52514e">socketioxide</text>
+<path d="M210 398h406.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#eb6834"/>
+<text x="626.7" y="409" fill="#0b0b0b">96,202 (98%)</text>
+<text x="202" y="445" text-anchor="end" font-weight="600" fill="#0b0b0b">js/node</text>
+<line x1="210" y1="452" x2="210" y2="514" stroke="#c3c2b7"/>
+<text x="202" y="465" text-anchor="end" fill="#52514e">ws</text>
+<path d="M210 454h356.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="576.4" y="465" fill="#0b0b0b">84,432</text>
+<text x="202" y="487" text-anchor="end" fill="#52514e">chanx-js</text>
+<path d="M210 476h329.2a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="549.2" y="487" fill="#0b0b0b">78,048 (92%)</text>
+<text x="202" y="509" text-anchor="end" fill="#52514e">Socket.IO</text>
+<path d="M210 498h317.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#eb6834"/>
+<text x="537.3" y="509" fill="#0b0b0b">75,263 (89%)</text>
+<text x="202" y="545" text-anchor="end" font-weight="600" fill="#0b0b0b">js/nestjs</text>
+<line x1="210" y1="552" x2="210" y2="592" stroke="#c3c2b7"/>
+<text x="202" y="565" text-anchor="end" fill="#52514e">NestJS gateway (ws)</text>
+<path d="M210 554h262.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#898781"/>
+<text x="482.7" y="565" fill="#0b0b0b">62,475</text>
+<text x="202" y="587" text-anchor="end" fill="#52514e">chanx-js for NestJS</text>
+<path d="M210 576h319.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H210z" fill="#2a78d6"/>
+<text x="539.3" y="587" fill="#0b0b0b">75,747 (121%)</text>
 </svg>

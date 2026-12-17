@@ -14,7 +14,7 @@ with every target, its tables and its charts.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="report/charts/summary-echo-dark.svg">
-  <img alt="Echo messages per second, chanx and its baseline on each stack" src="report/charts/summary-echo-light.svg">
+  <img alt="Echo messages per second, every library on each stack" src="report/charts/summary-echo-light.svg">
 </picture>
 
 ## What is compared
